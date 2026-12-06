@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import api from "../api";
 
 const now = new Date();
@@ -14,7 +14,7 @@ const BudgetManager = () => {
   const month = now.getMonth() + 1;
   const year = now.getFullYear();
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     const [budgetRes, categoryRes] = await Promise.all([
       api.get("/budgets", { params: { month, year } }),
@@ -29,12 +29,12 @@ const BudgetManager = () => {
     });
     setSpentByCategory(spendMap);
     setLoading(false);
-  };
+  }, [month, year]);
 
   useEffect(() => {
     loadData();
 
-  }, []);
+  }, [loadData]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
