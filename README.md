@@ -95,3 +95,4 @@ teacher asks "how does the AI decide this?".
    (messages react to what you just entered).
 
 # spend-AI
+mack a change here 
